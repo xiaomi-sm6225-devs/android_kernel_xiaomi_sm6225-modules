@@ -497,7 +497,7 @@ TRACE_EVENT(smcinvoke_release,
 #endif /* _TRACE_SMCINVOKE_H */
 
 #undef TRACE_INCLUDE_PATH
-#define TRACE_INCLUDE_PATH ../../../../vendor/qcom/opensource/securemsm-kernel/smcinvoke/compat
+#define TRACE_INCLUDE_PATH ../../../../sm6225-modules/qcom/opensource/securemsm-kernel/smcinvoke/compat
 
 #undef TRACE_INCLUDE_FILE
 #define TRACE_INCLUDE_FILE trace_smcinvoke
