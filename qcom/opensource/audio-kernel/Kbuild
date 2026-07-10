@@ -2,3 +2,4 @@ obj-y := dsp/ ipc/ soc/ asoc/ asoc/codecs/ asoc/codecs/lpass-cdc/ asoc/codecs/wc
 obj-y += asoc/codecs/besbev/
 obj-y += asoc/codecs/cc/
 obj-y += asoc/codecs/aw87xxx/
+obj-y += asoc/codecs/fs1815/
