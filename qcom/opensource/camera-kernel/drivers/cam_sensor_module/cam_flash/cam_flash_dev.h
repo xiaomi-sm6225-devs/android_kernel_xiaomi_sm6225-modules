@@ -20,10 +20,10 @@
 #include <media/cam_sensor.h>
 #include <media/cam_req_mgr.h>
 
-#if IS_REACHABLE(CONFIG_LEDS_QPNP_FLASH_V2)
-#include <linux/leds-qpnp-flash.h>
-#elif IS_REACHABLE(CONFIG_LEDS_QTI_FLASH)
+#if IS_REACHABLE(CONFIG_LEDS_QTI_FLASH)
 #include <linux/leds-qti-flash.h>
+#elif IS_REACHABLE(CONFIG_LEDS_QPNP_FLASH_V2)
+#include <linux/leds-qpnp-flash.h>
 #endif
 
 #include "cam_req_mgr_util.h"
