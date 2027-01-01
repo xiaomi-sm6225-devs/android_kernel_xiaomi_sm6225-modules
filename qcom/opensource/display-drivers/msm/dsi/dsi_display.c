@@ -7878,6 +7878,9 @@ int dsi_display_set_mode(struct dsi_display *display,
 			adj_mode.priv_info->clk_rate_hz);
 
 	memcpy(display->panel->cur_mode, &adj_mode, sizeof(adj_mode));
+
+	/* not fatal, and the panel is told again when it is next enabled */
+	dsi_panel_update_fps(display->panel, timing.refresh_rate);
 error:
 	mutex_unlock(&display->display_lock);
 	return rc;

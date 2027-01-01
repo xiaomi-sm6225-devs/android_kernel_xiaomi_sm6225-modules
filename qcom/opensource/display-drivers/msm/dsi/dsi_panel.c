@@ -1875,6 +1875,7 @@ const char *cmd_set_prop_map[DSI_CMD_SET_MAX] = {
 	"qcom,mdss-dsi-qsync-on-commands",
 	"qcom,mdss-dsi-qsync-off-commands",
 	"qcom,mdss-dsi-dispparam-fps-120hz-command",
+	"qcom,mdss-dsi-dispparam-fps-90hz-command",
 	"qcom,mdss-dsi-dispparam-fps-60hz-command",
 };
 
@@ -1905,6 +1906,7 @@ const char *cmd_set_state_map[DSI_CMD_SET_MAX] = {
 	"qcom,mdss-dsi-qsync-on-commands-state",
 	"qcom,mdss-dsi-qsync-off-commands-state",
 	"qcom,mdss-dsi-dispparam-fps-120hz-command-state",
+	"qcom,mdss-dsi-dispparam-fps-90hz-command-state",
 	"qcom,mdss-dsi-dispparam-fps-60hz-command-state",
 };
 
@@ -4807,6 +4809,57 @@ int dsi_panel_post_switch(struct dsi_panel *panel)
 	return rc;
 }
 
+static int dsi_panel_send_fps_cmd(struct dsi_panel *panel, u32 refresh_rate)
+{
+	enum dsi_cmd_set_type type;
+	int rc;
+
+	switch (refresh_rate) {
+	case 120:
+		type = DSI_CMD_SET_DISP_FPS_120HZ;
+		break;
+	case 90:
+		type = DSI_CMD_SET_DISP_FPS_90HZ;
+		break;
+	case 60:
+		type = DSI_CMD_SET_DISP_FPS_60HZ;
+		break;
+	default:
+		return 0;
+	}
+
+	rc = dsi_panel_tx_cmd_set(panel, type);
+	if (rc)
+		DSI_ERR("[%s] failed to send %u Hz cmds, rc=%d\n",
+			panel->name, refresh_rate, rc);
+	else
+		panel->fps_cmd_rate = refresh_rate;
+
+	return rc;
+}
+
+/**
+ * dsi_panel_update_fps() - tell an enabled panel about a new refresh rate
+ * @panel:        DSI panel handle.
+ * @refresh_rate: New refresh rate in Hz.
+ *
+ * Return: error code.
+ */
+int dsi_panel_update_fps(struct dsi_panel *panel, u32 refresh_rate)
+{
+	int rc = 0;
+
+	if (!panel)
+		return -EINVAL;
+
+	mutex_lock(&panel->panel_lock);
+	if (panel->panel_initialized && panel->fps_cmd_rate != refresh_rate)
+		rc = dsi_panel_send_fps_cmd(panel, refresh_rate);
+	mutex_unlock(&panel->panel_lock);
+
+	return rc;
+}
+
 int dsi_panel_enable(struct dsi_panel *panel)
 {
 	int rc = 0;
@@ -4842,6 +4895,8 @@ int dsi_panel_enable(struct dsi_panel *panel)
 	}
 	panel->panel_initialized = true;
 
+	rc = dsi_panel_send_fps_cmd(panel, panel->cur_mode->timing.refresh_rate);
+
 error:
 	mutex_unlock(&panel->panel_lock);
 	return rc;
@@ -4862,16 +4917,6 @@ int dsi_panel_post_enable(struct dsi_panel *panel)
 	if (rc) {
 		DSI_ERR("[%s] failed to send DSI_CMD_SET_POST_ON cmds, rc=%d\n",
 		       panel->name, rc);
-		goto error;
-	}
-
-	rc = dsi_panel_tx_cmd_set(
-		panel, (panel->cur_mode->timing.refresh_rate == 120) ?
-			       DSI_CMD_SET_DISP_FPS_120HZ :
-			       DSI_CMD_SET_DISP_FPS_60HZ);
-	if (rc) {
-		DSI_ERR("[%s] failed to send refresh rate cmds, rc=%d\n",
-			panel->name, rc);
 		goto error;
 	}
 error:

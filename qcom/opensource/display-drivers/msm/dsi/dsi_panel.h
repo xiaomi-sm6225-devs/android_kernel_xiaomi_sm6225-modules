@@ -260,6 +260,7 @@ struct dsi_panel {
 	bool is_twm_en;
 	bool skip_panel_off;
 	bool panel_initialized;
+	u32 fps_cmd_rate; /* refresh rate the panel was last told about */
 	bool te_using_watchdog_timer;
 	struct dsi_qsync_capabilities qsync_caps;
 	struct dsi_avr_capabilities avr_caps;
@@ -352,6 +353,8 @@ int dsi_panel_prepare(struct dsi_panel *panel);
 int dsi_panel_enable(struct dsi_panel *panel);
 
 int dsi_panel_post_enable(struct dsi_panel *panel);
+
+int dsi_panel_update_fps(struct dsi_panel *panel, u32 refresh_rate);
 
 int dsi_panel_pre_disable(struct dsi_panel *panel);
 
