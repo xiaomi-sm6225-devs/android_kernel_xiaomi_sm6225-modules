@@ -16,7 +16,7 @@ ifeq ($(CONFIG_ARCH_KHAJE), y)
 	LINUX_INC += -include $(TOUCH_ROOT)/config/gki_khajetouchconf.h
 endif
 
-ifeq ($(CONFIG_ARCH_BENGAL), y)
+ifeq ($(CONFIG_ARCH_BENGAL)$(CONFIG_ARCH_KHAJE), y)
 	include $(TOUCH_ROOT)/config/gki_bengaltouch.conf
 	LINUX_INC += -include $(TOUCH_ROOT)/config/gki_bengaltouchconf.h
 endif
@@ -56,7 +56,7 @@ ifeq ($(CONFIG_ARCH_TRINKET), y)
         LINUX_INC += -include $(TOUCH_ROOT)/config/gki_trinkettouchconf.h
 endif
 
-ifeq ($(CONFIG_ARCH_BENGAL), y)
+ifeq ($(CONFIG_ARCH_BENGAL)$(CONFIG_ARCH_KHAJE), y)
         include $(TOUCH_ROOT)/config/gki_bengaltouch.conf
         LINUX_INC += -include $(TOUCH_ROOT)/config/gki_bengaltouchconf.h
 endif
@@ -280,5 +280,40 @@ ifneq ($(CONFIG_ARCH_PINEAPPLE), y)
 			obj-$(CONFIG_MSM_TOUCH) += raydium_ts.o
 	endif
 endif # pineapple
+
+LINUXINCLUDE += -I$(TOUCH_ROOT)
+
+obj-$(CONFIG_TOUCHSCREEN_COMMON) += lct_tp.o
+lct_tp-y := \
+	lct_tp/lct_tp_gesture.o \
+	lct_tp/lct_tp_grip_area.o \
+	lct_tp/lct_tp_info.o \
+	lct_tp/lct_tp_selftest.o \
+	lct_tp/lct_tp_work.o
+
+obj-$(CONFIG_TOUCHSCREEN_FTS_I2C) += focaltech_ts_i2c.o
+focaltech_ts_i2c-y := \
+	fts_touch_i2c/focaltech_core.o \
+	fts_touch_i2c/focaltech_ex_fun.o \
+	fts_touch_i2c/focaltech_ex_mode.o \
+	fts_touch_i2c/focaltech_gesture.o \
+	fts_touch_i2c/focaltech_esdcheck.o \
+	fts_touch_i2c/focaltech_point_report_check.o \
+	fts_touch_i2c/focaltech_flash.o \
+	fts_touch_i2c/focaltech_i2c.o \
+	fts_touch_i2c/focaltech_test/focaltech_test.o \
+	fts_touch_i2c/focaltech_test/focaltech_test_ini.o \
+	fts_touch_i2c/focaltech_test/supported_ic/focaltech_test_ft3519t.o \
+	fts_touch_i2c/focaltech_flash/focaltech_upgrade_ft3519t.o
+
+obj-$(CONFIG_TOUCHSCREEN_GOODIX_9896) += goodix_ts_9896.o
+goodix_ts_9896-y := \
+	goodix_9896/goodix_cfg_bin.o \
+	goodix_9896/goodix_gtx8_update.o \
+	goodix_9896/goodix_ts_core.o \
+	goodix_9896/goodix_ts_gesture.o \
+	goodix_9896/goodix_ts_i2c.o \
+	goodix_9896/goodix_ts_test.o \
+	goodix_9896/goodix_ts_tools.o
 
 CDEFINES += -DBUILD_TIMESTAMP=\"$(shell date -u +'%Y-%m-%dT%H:%M:%SZ')\"
