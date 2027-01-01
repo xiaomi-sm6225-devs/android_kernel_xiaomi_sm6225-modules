@@ -2550,7 +2550,7 @@ static int aw87xxx_pa_dev_0_event(struct snd_soc_dapm_widget *w, struct snd_kcon
 
 #if defined(CONFIG_SND_SOC_SIPA)
 extern int wcd937x_sia81xx_resume(void);
-extern wcd937x_sia81xx_suspend(void);
+extern int wcd937x_sia81xx_suspend(void);
 static int sia81xx_dev_0_pa_event(struct snd_soc_dapm_widget *w,
 		     struct snd_kcontrol *control, int event)
 {
