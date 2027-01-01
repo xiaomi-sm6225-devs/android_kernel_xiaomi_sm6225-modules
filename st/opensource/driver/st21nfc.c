@@ -40,9 +40,9 @@
 #include <linux/of_irq.h>
 #include "st21nfc.h"
 
-// Uncomment this to check CLF response during probe
-// #define WITH_PING_DURING_PROBE
-// #define RECOVERY_SUPPORT_IN_PING
+// Check CLF response during probe
+#define WITH_PING_DURING_PROBE
+#define RECOVERY_SUPPORT_IN_PING
 
 
 #define MAX_BUFFER_SIZE 260
