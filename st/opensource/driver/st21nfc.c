@@ -1195,14 +1195,14 @@ static int st21nfc_probe(struct i2c_client *client,
 		pr_debug("Unable to add GPIO mapping table\n");
 
 // QCOM and MTK54 use standard GPIO definition
-	st21nfc_dev->gpiod_irq = devm_gpiod_get(dev, "irq", GPIOD_IN);
+	st21nfc_dev->gpiod_irq = devm_gpiod_get(dev, "st,irq", GPIOD_IN);
 	if (IS_ERR_OR_NULL(st21nfc_dev->gpiod_irq)) {
 		pr_err("%s : Unable to request irq-gpios\n", __func__);
 		return -ENODEV;
 	}
 
 // QCOM and MTK54 use standard GPIO definition
-	st21nfc_dev->gpiod_reset = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
+	st21nfc_dev->gpiod_reset = devm_gpiod_get(dev, "st,reset", GPIOD_OUT_HIGH);
 	if (IS_ERR_OR_NULL(st21nfc_dev->gpiod_reset)) {
 		pr_warn("%s : Unable to request reset-gpios\n", __func__);
 		devm_gpiod_put(dev,st21nfc_dev->gpiod_irq);
@@ -1258,7 +1258,7 @@ static int st21nfc_probe(struct i2c_client *client,
 		}
 	}
 
-	st21nfc_dev->gpiod_clkreq = devm_gpiod_get(dev, "clkreq", GPIOD_IN);
+	st21nfc_dev->gpiod_clkreq = devm_gpiod_get(dev, "st,clkreq", GPIOD_IN);
 	if (IS_ERR_OR_NULL(st21nfc_dev->gpiod_clkreq)) {
 		pr_warn("[OPTIONAL] %s : Unable to request clkreq-gpios\n",
 			__func__);
