@@ -107,7 +107,10 @@ ifeq ($(findstring yes, $(found)), yes)
 KBUILD_CPPFLAGS += -DCONFIG_PCIE_SWITCH_RETRAIN_LINK_SUPPORT
 endif
 
+# cnss2 drives PCIe chips through MHI, integrated WLAN only needs icnss2
+ifneq ($(CONFIG_MHI_BUS),)
 obj-$(CONFIG_CNSS2) += cnss2/
+endif
 obj-$(CONFIG_ICNSS2) += icnss2/
 obj-$(CONFIG_CNSS_GENL) += cnss_genl/
 obj-$(CONFIG_WCNSS_MEM_PRE_ALLOC) += cnss_prealloc/
