@@ -3501,8 +3501,8 @@ static int dsi_panel_parse_esd_config(struct dsi_panel *panel)
 	esd_config = &panel->esd_config;
 	esd_config->status_mode = ESD_MODE_MAX;
 
-	/* esd-err-flag method will be prefered */
-	if (mi_dsi_panel_parse_esd_gpio_config(panel, esd_config))
+	/* panels with an error irq don't need the status check */
+	if (!mi_dsi_panel_parse_esd_gpio_config(panel, esd_config))
 		return 0;
 
 	esd_config->esd_enabled = utils->read_bool(utils->data,
