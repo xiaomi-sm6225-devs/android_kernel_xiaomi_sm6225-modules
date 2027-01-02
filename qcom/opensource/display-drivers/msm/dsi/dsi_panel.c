@@ -4870,8 +4870,8 @@ int dsi_panel_post_enable(struct dsi_panel *panel)
 			       DSI_CMD_SET_DISP_FPS_120HZ :
 			       DSI_CMD_SET_DISP_FPS_60HZ);
 	if (rc) {
-		DSI_ERR("[%s] failed to send cmd %d, rc=%d\n",
-			panel->name, cmd, rc);
+		DSI_ERR("[%s] failed to send refresh rate cmds, rc=%d\n",
+			panel->name, rc);
 		goto error;
 	}
 error:
